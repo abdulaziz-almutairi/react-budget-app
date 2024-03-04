@@ -1,24 +1,22 @@
-import React from 'react';
-import logo from './logo.svg';
+import {Income} from '../Components/Income'
+import {Expense} from '../Components/Expense'
+import {Target} from '../Components/Target'
 import './App.css';
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div>
+      <div className='container'>
+          {Income()}
+          {Expense()}
+          {Target()}
+      </div>
+      <div className='center'>
+        <p>Current balance : </p>
+        <p>Transfer to saving account</p>
+        <input type="text" />
+        <button className='btn'>Transfer</button>
+      </div>
     </div>
   );
 }
