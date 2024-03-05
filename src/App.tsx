@@ -1,13 +1,17 @@
-import {Income} from '../Components/Income'
-import {Expense} from '../Components/Expense'
-import {Target} from '../Components/Target'
+import {Income} from './Components/IncomeForm'
+import {IncomeWrapper} from "./Components/IncomeWrapper"
+import {Expense} from './Components/ExpenseForm'
+import {Target} from './Components/TargetForm'
+import { useState } from 'react';
 import './App.css';
 
+
 function App() {
+
   return (
     <div>
       <div className='container'>
-          {Income()}
+          <IncomeWrapper/>
           {Expense()}
           {Target()}
       </div>
