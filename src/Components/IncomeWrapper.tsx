@@ -13,15 +13,15 @@ export function IncomeWrapper(){
     const [amount, setAmount] = useState(0)
     const [date, setDate] = useState(null)
   
-    const handleChangeSource = (e) => {
+    const handleChangeSource = (e: React.ChangeEvent<any>) => {
       let value = e.target.value
       setSource(value)
     }
-    const handleChangeAmount = (e) => {
+    const handleChangeAmount = (e: React.ChangeEvent<any>) => {
       let value = e.target.value
       setAmount(value)
     }
-    const handleSubmit = (e) => {
+    const handleSubmit = (e: React.ChangeEvent<any>) => {
       e.preventDefault()
       const newIncome = {
         source: source,
