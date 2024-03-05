@@ -4,6 +4,8 @@ import {Expense} from './Components/ExpenseForm'
 import {Target} from './Components/TargetForm'
 import { useState } from 'react';
 import './App.css';
+import { ExpenseWrapper } from './Components/ExpenseWrapper';
+
 
 
 function App() {
@@ -12,8 +14,8 @@ function App() {
     <div>
       <div className='container'>
           <IncomeWrapper/>
-          {Expense()}
-          {Target()}
+          <ExpenseWrapper/>
+          <Target/>
       </div>
       <div className='center'>
         <p>Current balance : </p>
