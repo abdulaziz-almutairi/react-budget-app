@@ -77,13 +77,6 @@ export function IncomeWrapper() {
         handleChangeDate={handleChangeDate}
         inputs={iNCOME_INPUTS}
       />
-      <Form
-        handleChange={handleChange}
-        handleSubmit={handleSubmit}
-        // Try to fix it (the type)
-        handleChangeDate={handleChangeDate}
-        inputs={EXPENSE_INPUT}
-      />
       <ul>
         {incomes.map((income) => {
           return (
