@@ -1,25 +1,78 @@
-export function Income({handleSubmit, handleChangeSource, handleChangeAmount}){
+import { Button, Grid, TextField } from "@mui/material";
+import { Box } from "@mui/system";
+import { DemoContainer } from "@mui/x-date-pickers/internals/demo";
+import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
+import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
+import { DateTimePicker } from "@mui/x-date-pickers/DateTimePicker";
+import {
+  DatePicker,
+  DateValidationError,
+  PickerChangeHandlerContext,
+} from "@mui/x-date-pickers";
+import { ChangeEvent, FormEvent } from "react";
 
-    return(
-        <div className="form-style">
-            <form onSubmit={handleSubmit}>
-                <div>
-                    <label htmlFor="source"><p>Income source : </p></label>
-                    <input type="text" id="source" placeholder="Salary"  onChange={handleChangeSource}/>
-                </div>
-                <div>
-                    <label htmlFor="amount"><p>Amount of income : </p></label>
-                    <input type="number" id="amount" onChange={handleChangeAmount}/>
-                </div>
-                <div>
-                    <label htmlFor="date"><p>Date of income : </p></label>
-                    <input type="date" id="date" />
-                </div>
-                <div>
-                    <button className="btn" type="submit">Add Income</button>
-                </div>
-            </form>
-            
+type Input = {
+  name: string;
+  id: string;
+  label: string;
+};
+
+type IncomeFormProps = {
+  handleChange: (e: ChangeEvent<HTMLInputElement>) => void;
+  handleSubmit: (e: FormEvent) => void;
+  handleChangeDate: (value: any) => void;
+  inputs: Input[];
+};
+
+export function Form({
+  handleSubmit,
+  handleChange,
+  handleChangeDate,
+  inputs,
+}: IncomeFormProps) {
+  return (
+    <div className="form-style">
+      <form onSubmit={handleSubmit}>
+        <div>
+          <Grid container spacing={2}>
+            {inputs.map((input) => {
+              return (
+                <Grid item xs={8} md={4}>
+                  <TextField
+                    id={input.id}
+                    name={input.name}
+                    label={input.label}
+                    onChange={handleChange}
+                    variant="filled"
+                  />
+                </Grid>
+              );
+            })}
+
+            <Grid item xs={5}>
+              <LocalizationProvider dateAdapter={AdapterDayjs}>
+                <DatePicker
+                  name="date"
+                  onChange={handleChangeDate}
+                  label="Date"
+                />
+              </LocalizationProvider>
+            </Grid>
+            <Grid item xs={4} md={3} marginTop={3}>
+              <Button variant="contained" type="submit">
+                Add Income
+              </Button>
+            </Grid>
+          </Grid>
+          <Box
+            component="form"
+            sx={{
+              "& > :not(style)": { m: 1, width: "25ch" },
+            }}
+            noValidate
+            autoComplete="off"></Box>
         </div>
-    )
+      </form>
+    </div>
+  );
 }
