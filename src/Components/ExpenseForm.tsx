@@ -4,12 +4,9 @@ import { DemoContainer } from "@mui/x-date-pickers/internals/demo";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { DateTimePicker } from "@mui/x-date-pickers/DateTimePicker";
-import {
-  DatePicker,
-  DateValidationError,
-  PickerChangeHandlerContext,
-} from "@mui/x-date-pickers";
+import { DatePicker } from "@mui/x-date-pickers";
 import { ChangeEvent, FormEvent } from "react";
+import { Dayjs } from "dayjs";
 
 type Input = {
   name: string;
@@ -20,7 +17,7 @@ type Input = {
 type ExpenseFormProps = {
   handleChange: (e: ChangeEvent<HTMLInputElement>) => void;
   handleSubmit: (e: FormEvent) => void;
-  handleChangeDate: (value: any) => void;
+  handleChangeDate: (value: Dayjs | null) => void;
   inputs: Input[];
 };
 
@@ -70,7 +67,8 @@ export function ExpenseForm({
               "& > :not(style)": { m: 1, width: "25ch" },
             }}
             noValidate
-            autoComplete="off"></Box>
+            autoComplete="off"
+          ></Box>
         </div>
       </form>
     </div>

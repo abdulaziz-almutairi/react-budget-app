@@ -1,8 +1,7 @@
-import { Form } from "./Components/IncomeForm";
+import { Form } from "./Components/Form";
 import { IncomeWrapper } from "./Components/IncomeWrapper";
 import { ExpenseForm } from "./Components/ExpenseForm";
 import { ExpenseWrapper } from "./Components/ExpenseWrapper";
-import { Target } from "./Components/TargetForm";
 import { useState } from "react";
 import "./App.css";
 import React from "react";

@@ -1,0 +1,75 @@
+import { Button, Grid, TextField } from "@mui/material";
+import { Box } from "@mui/system";
+import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
+import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
+import { DatePicker } from "@mui/x-date-pickers";
+import { ChangeEvent, FormEvent } from "react";
+import { IncomeWrapper } from "./IncomeWrapper";
+import dayjs, { Dayjs } from "dayjs";
+
+type Input = {
+  name: string;
+  id: string;
+  label: string;
+};
+
+type IncomeFormProps = {
+  handleChange: (e: ChangeEvent<HTMLInputElement>) => void;
+  handleSubmit: (e: FormEvent) => void;
+  handleChangeDate: (value: Dayjs | null) => void;
+  inputs: Input[];
+};
+
+export function Form({
+  handleSubmit,
+  handleChange,
+  handleChangeDate,
+  inputs,
+}: IncomeFormProps) {
+  return (
+    <div className="form-style">
+      <form onSubmit={handleSubmit}>
+        <div>
+          <Grid container spacing={2}>
+            {inputs.map((input) => {
+              return (
+                <Grid item xs={8} md={4}>
+                  <TextField
+                    id={input.id}
+                    name={input.name}
+                    label={input.label}
+                    onChange={handleChange}
+                    variant="filled"
+                  />
+                </Grid>
+              );
+            })}
+
+            <Grid item xs={5}>
+              <LocalizationProvider dateAdapter={AdapterDayjs}>
+                <DatePicker
+                  name="Date"
+                  onChange={handleChangeDate}
+                  label="Date"
+                />
+              </LocalizationProvider>
+            </Grid>
+            <Grid item xs={4} md={3} marginTop={3}>
+              <Button variant="contained" type="submit">
+                Add Income
+              </Button>
+            </Grid>
+          </Grid>
+          <Box
+            component="form"
+            sx={{
+              "& > :not(style)": { m: 1, width: "25ch" },
+            }}
+            noValidate
+            autoComplete="off"
+          ></Box>
+        </div>
+      </form>
+    </div>
+  );
+}

@@ -1,7 +1,7 @@
 import { ChangeEvent, FormEvent, useState } from "react";
 import "../App.css";
-import { Form } from "./IncomeForm";
-import { Target } from "./TargetForm";
+import { Form } from "./Form";
+import dayjs, { Dayjs } from "dayjs";
 
 type Income = {
   id: number;
@@ -23,26 +23,13 @@ const iNCOME_INPUTS = [
   },
 ];
 
-const EXPENSE_INPUT = [
-  {
-    name: "expense",
-    id: "expense",
-    label: "Expense Source",
-  },
-  {
-    name: "amount",
-    id: "amount",
-    label: "Expense Amount",
-  },
-];
-
 export function IncomeWrapper() {
   const [incomes, setIncomes] = useState<Income[]>([]);
   const [income, setIncome] = useState<Income>({
     id: +new Date(),
     source: "",
     amount: 0,
-    date: new Date().toLocaleDateString(),
+    date: new Date().toLocaleString(),
   });
   const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
@@ -51,11 +38,13 @@ export function IncomeWrapper() {
       [name]: value,
     });
   };
-  const handleChangeDate = (value: { $d: Date }) => {
-    setIncome({
-      ...income,
-      date: new Date(value.$d).toLocaleDateString(),
-    });
+  const handleChangeDate = (value: Dayjs | null) => {
+    if (value) {
+      setIncome({
+        ...income,
+        date: value.toDate().toLocaleDateString(),
+      });
+    }
   };
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
@@ -73,7 +62,6 @@ export function IncomeWrapper() {
       <Form
         handleChange={handleChange}
         handleSubmit={handleSubmit}
-        // Try to fix it (the type)
         handleChangeDate={handleChangeDate}
         inputs={iNCOME_INPUTS}
       />
