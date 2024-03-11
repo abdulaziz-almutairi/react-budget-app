@@ -2,8 +2,9 @@ import { ChangeEvent, FormEvent, useState } from "react";
 import "../App.css";
 import { Form } from "./Form";
 import dayjs, { Dayjs } from "dayjs";
+import { ListItems } from "./ListItems";
 
-type Income = {
+export type Income = {
   id: number;
   source: string;
   amount: number;
@@ -23,8 +24,17 @@ const iNCOME_INPUTS = [
   },
 ];
 
-export function IncomeWrapper() {
-  const [incomes, setIncomes] = useState<Income[]>([]);
+type IncomeWrapperProps = {
+  incomes: Income[];
+  setIncomes: (key: Income[]) => void;
+  handleDelete: (key: number) => void;
+};
+
+export function IncomeWrapper({
+  incomes,
+  setIncomes,
+  handleDelete,
+}: IncomeWrapperProps) {
   const [income, setIncome] = useState<Income>({
     id: +new Date(),
     source: "",
@@ -65,17 +75,8 @@ export function IncomeWrapper() {
         handleChangeDate={handleChangeDate}
         inputs={iNCOME_INPUTS}
       />
-      <ul>
-        {incomes.map((income) => {
-          return (
-            <li key={income.id}>
-              <p>{income.source}</p>
-              <p>{income.amount}</p>
-              <p>{income.date}</p>
-            </li>
-          );
-        })}
-      </ul>
+
+      <ListItems items={incomes} handleDelete={handleDelete} />
     </>
   );
 }

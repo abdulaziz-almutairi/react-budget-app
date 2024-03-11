@@ -2,8 +2,9 @@ import { ChangeEvent, FormEvent, useState } from "react";
 import "../App.css";
 import { Form } from "./Form";
 import dayjs, { Dayjs } from "dayjs";
+import { ListItems } from "./ListItems";
 
-type Expense = {
+export type Expense = {
   id: number;
   source: string;
   amount: number;
@@ -23,9 +24,18 @@ const Expense_INPUTS = [
   },
 ];
 
-export function ExpenseWrapper() {
-  const [Expenses, setExpenses] = useState<Expense[]>([]);
-  const [Expense, setExpense] = useState<Expense>({
+type ExpenseWrapperProps = {
+  expenses: Expense[];
+  setExpenses: (key: Expense[]) => void;
+  handleDelete: (key: number) => void;
+};
+
+export function ExpenseWrapper({
+  expenses,
+  setExpenses,
+  handleDelete,
+}: ExpenseWrapperProps) {
+  const [expense, setExpense] = useState<Expense>({
     id: +new Date(),
     source: "",
     amount: 0,
@@ -34,14 +44,14 @@ export function ExpenseWrapper() {
   const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
     setExpense({
-      ...Expense,
+      ...expense,
       [name]: value,
     });
   };
   const handleChangeDate = (value: Dayjs | null) => {
     if (value) {
       setExpense({
-        ...Expense,
+        ...expense,
         date: value.toDate().toLocaleDateString(),
       });
     }
@@ -50,11 +60,11 @@ export function ExpenseWrapper() {
     e.preventDefault();
     const newExpense: Expense = {
       id: +new Date(),
-      source: Expense.source,
-      amount: +Expense.amount,
-      date: Expense.date,
+      source: expense.source,
+      amount: +expense.amount,
+      date: expense.date,
     };
-    setExpenses([...Expenses, newExpense]);
+    setExpenses([...expenses, newExpense]);
   };
   return (
     <>
@@ -64,17 +74,8 @@ export function ExpenseWrapper() {
         handleChangeDate={handleChangeDate}
         inputs={Expense_INPUTS}
       />
-      <ul>
-        {Expenses.map((Expense) => {
-          return (
-            <li key={Expense.id}>
-              <p>{Expense.source}</p>
-              <p>{Expense.amount}</p>
-              <p>{Expense.date}</p>
-            </li>
-          );
-        })}
-      </ul>
+
+      <ListItems items={expenses} handleDelete={handleDelete} />
     </>
   );
 }
