@@ -17,7 +17,7 @@ function App() {
   const [transferAmount, setTransferAmount] = useState(0);
   const [transferError, setTransferError] = useState("");
 
-  const progress = (currentSaving / savingTarget) * 100 || 0;
+  const progress = (savingTarget / currentSaving) * 100 || 0;
   let totalIncome = 0;
   incomes.forEach((income) => {
     totalIncome += income.amount;
