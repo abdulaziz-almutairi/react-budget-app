@@ -1,13 +1,11 @@
-import { Form } from "./Components/Form";
+import { Grid, Typography } from "@mui/material";
+import { SavingWrapper } from "./Components/SavingWrapper";
+import { TransferWrapper } from "./Components/TransferWrapper";
+
 import { IncomeWrapper, Income } from "./Components/IncomeWrapper";
 import { ExpenseWrapper, Expense } from "./Components/ExpenseWrapper";
 import { FormEvent, useState } from "react";
 import "./App.css";
-import React from "react";
-import { Button, Grid, Typography } from "@mui/material";
-import { Link } from "react-router-dom";
-import { SavingWrapper } from "./Components/SavingWrapper";
-import { TransferWrapper } from "./Components/TransferWrapper";
 
 function App() {
   const [incomes, setIncomes] = useState<Income[]>([]);
@@ -86,18 +84,16 @@ function App() {
       </div>
       <div className="center">
         <p>Current balance : {balance}</p>
-        <Grid item xs={12} md={4}>
-          <TransferWrapper
-            setTransferAmount={setTransferAmount}
-            handleSubmit={handleSubmit}
-            transferAmount={transferAmount}
-          />
-          {transferError && (
-            <Typography color="error" textAlign="center">
-              {transferError}
-            </Typography>
-          )}
-        </Grid>
+        <TransferWrapper
+          setTransferAmount={setTransferAmount}
+          handleSubmit={handleSubmit}
+          transferAmount={transferAmount}
+        />
+        {transferError && (
+          <Typography color="error" textAlign="center">
+            {transferError}
+          </Typography>
+        )}
       </div>
     </div>
   );
