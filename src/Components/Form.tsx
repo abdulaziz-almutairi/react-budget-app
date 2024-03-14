@@ -4,8 +4,9 @@ import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { DatePicker } from "@mui/x-date-pickers";
 import { ChangeEvent, FormEvent } from "react";
-import { IncomeWrapper } from "./IncomeWrapper";
 import dayjs, { Dayjs } from "dayjs";
+
+import { IncomeWrapper } from "./IncomeWrapper";
 
 type Input = {
   name: string;

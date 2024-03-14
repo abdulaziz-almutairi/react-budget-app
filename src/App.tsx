@@ -1,10 +1,10 @@
 import { Grid, Typography } from "@mui/material";
 import { SavingWrapper } from "./Components/SavingWrapper";
 import { TransferWrapper } from "./Components/TransferWrapper";
+import { FormEvent, useState } from "react";
 
 import { IncomeWrapper, Income } from "./Components/IncomeWrapper";
 import { ExpenseWrapper, Expense } from "./Components/ExpenseWrapper";
-import { FormEvent, useState } from "react";
 import "./App.css";
 
 function App() {
@@ -15,7 +15,7 @@ function App() {
   const [transferAmount, setTransferAmount] = useState(0);
   const [transferError, setTransferError] = useState("");
 
-  const progress = (savingTarget / currentSaving) * 100 || 0;
+  const progress = (currentSaving / savingTarget) * 100 || 0;
   let totalIncome = 0;
   incomes.forEach((income) => {
     totalIncome += income.amount;
