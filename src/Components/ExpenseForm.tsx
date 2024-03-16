@@ -1,9 +1,7 @@
 import { Button, Grid, TextField } from "@mui/material";
 import { Box } from "@mui/system";
-import { DemoContainer } from "@mui/x-date-pickers/internals/demo";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
-import { DateTimePicker } from "@mui/x-date-pickers/DateTimePicker";
 import { DatePicker } from "@mui/x-date-pickers";
 import { ChangeEvent, FormEvent } from "react";
 import { Dayjs } from "dayjs";
@@ -67,8 +65,7 @@ export function ExpenseForm({
               "& > :not(style)": { m: 1, width: "25ch" },
             }}
             noValidate
-            autoComplete="off"
-          ></Box>
+            autoComplete="off"></Box>
         </div>
       </form>
     </div>

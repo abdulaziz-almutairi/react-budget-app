@@ -35,3 +35,13 @@ body{
   margin-top: 8px;
   cursor: pointer;
 }
+
+a{
+  list-style-type: none;
+  text-decoration: none;
+  color: white;
+}
+
+.cash {
+  color: green;
+}

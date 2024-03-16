@@ -1,13 +1,13 @@
 import { Grid, Typography } from "@mui/material";
-import { SavingWrapper } from "./Components/SavingWrapper";
-import { TransferWrapper } from "./Components/TransferWrapper";
 import { FormEvent, useState } from "react";
 
-import { IncomeWrapper, Income } from "./Components/IncomeWrapper";
-import { ExpenseWrapper, Expense } from "./Components/ExpenseWrapper";
-import "./App.css";
+import { SavingWrapper } from "../Components/SavingWrapper";
+import { TransferWrapper } from "../Components/TransferWrapper";
+import { IncomeWrapper, Income } from "../Components/IncomeWrapper";
+import { ExpenseWrapper, Expense } from "../Components/ExpenseWrapper";
+import "../App.css";
 
-function App() {
+export function BudgetApp() {
   const [incomes, setIncomes] = useState<Income[]>([]);
   const [expenses, setExpenses] = useState<Expense[]>([]);
   const [savingTarget, setSavingTarget] = useState(0);
@@ -52,10 +52,7 @@ function App() {
   };
 
   return (
-    <div>
-      <div className="center">
-        <h1>Budget app</h1>
-      </div>
+    <>
       <div className="container">
         <Grid container>
           <Grid item xs={12} md={4}>
@@ -95,8 +92,6 @@ function App() {
           </Typography>
         )}
       </div>
-    </div>
+    </>
   );
 }
-
-export default App;

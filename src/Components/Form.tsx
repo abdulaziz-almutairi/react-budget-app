@@ -1,5 +1,4 @@
 import { Button, Grid, TextField } from "@mui/material";
-import { Box } from "@mui/system";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { DatePicker } from "@mui/x-date-pickers";
@@ -61,14 +60,6 @@ export function Form({
               </Button>
             </Grid>
           </Grid>
-          <Box
-            component="form"
-            sx={{
-              "& > :not(style)": { m: 1, width: "25ch" },
-            }}
-            noValidate
-            autoComplete="off"
-          ></Box>
         </div>
       </form>
     </div>
